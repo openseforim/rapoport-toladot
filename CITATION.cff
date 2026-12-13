@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite it as below."
+title: "Solomon Judah Rapoport, Toladot: Rabbi Nathan of Rome: reading edition with English translation"
+type: dataset
+authors:
+  - family-names: Brand
+    given-names: Ezra
+abstract: "The biography of Nathan ben Jehiel of Rome, author of the Arukh: a founding study of Jewish historical scholarship, with an English translation paragraph by paragraph. Paragraph-aligned Hebrew and English; Hebrew from OCR checked against the scan."
+license: CC-BY-SA-4.0
+url: "https://openseforim.org/rapoport-toladot/"
+repository-code: "https://github.com/openseforim/rapoport-toladot"
+keywords:
+  - "Judaica"
+  - "Hebrew"
+  - "digital humanities"
+  - "translation"
+  - "digital edition"
