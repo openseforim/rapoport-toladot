@@ -1,0 +1,6 @@
+# page images, OCR runs and experiments (large or reproducible)
+data/pages/
+data/work/u*/
+logs/
+__pycache__/
+data/work/
