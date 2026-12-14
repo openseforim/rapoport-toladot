@@ -98,7 +98,12 @@ def cuts(text, lang):
         elif c in CLOSE:
             depth = max(0, depth - 1)
         elif c == "—" and depth == 0 and text[i - 1:i] == " " and text[i + 1:i + 2] == " ":
-            out.append(i)
+            # Rapoport (issue 7, 14-Dec-2026): only a dash after a sentence end (". — And") begins a piece; a dash
+            # inside a sentence ("would suffice him — from another place too") does not
+            before = re.sub(r"(\s|⚠\d+|\{[^}]*\}|⟦[^⟧]*⟧|[\"”’')\]])+$", "", text[:i])
+            after = re.sub(r"^[—\s]+", "", text[i:])[:1]
+            if before[-1:] in ".?!" and not (lang == "en" and after.islower()):
+                out.append(i)
     # a cut after ". " that falls on the dash of ". —" is the same cut
     return sorted(set(out))
 
