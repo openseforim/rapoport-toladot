@@ -16,6 +16,8 @@ English translation beside it, paragraph by paragraph.
 | Layout | Thirteen parts. Parts 10–13 are the sections after the notes, one row per heading or paragraph. In Parts 1–9 each part has its paragraphs of the biography and, under them, the notes that they call (the print has all the notes after the text). Paragraph 4 of the print is shown over Parts 3–5, cut at the ends of sentences (`SPLITS` in `scripts/config.py`). |
 | Sentence view | All thirteen parts (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
 | Page images | `docs/scans/pNNN.jpg`: 900 px wide, greyscale, made by `scripts/make_scans.py` from the page images on disk. |
+| Background | `BACKGROUND.md` (built as `docs/background.html`); the source survey with its open questions is `RESEARCH.md`. |
+| Names | One spelling for each name: `scripts/names_apply.py` (the list of decisions), `scripts/names_report.py`. |
 | Not in the reader | Rapoport's preface to the six biographies ("To the reader", pp. V–VIII) and the other five biographies of the *Toladot*. |
 
 ## Open points
