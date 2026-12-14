@@ -7,6 +7,7 @@ TITLE_HTML = "Solomon Judah Rapoport, <i>Toladot</i>: Rabbi Nathan of Rome"
 SUBTITLE = "The biography of the author of the Arukh, with an English translation paragraph by paragraph"
 EDITION = "Warsaw 1913"
 SCAN_NAME = "the archive.org scan"
+PAGES_DIR = "data/pages"   # page images on disk (not in the repository); docs/scans has the small copies
 NOTES_HEAD = "Rapoport's notes"
 REST = "Rapoport's notes to the biography (pp. 18–127)"
 

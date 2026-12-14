@@ -1,0 +1,22 @@
+# Part 1: oversized pairs. Answer in part-01.refine.txt, one line per job:
+#   J1: E1 > first 4-6 Hebrew words | E2-3 > first 4-6 Hebrew words of the next group | ...
+
+======== J1  (u3, 4 E)
+Hebrew:
+ולכן נפש חכמה וישרה, היודעת לשער כל דבר כפי הזמן והמקום, תברכהו ותהללהו עוד, כי תראה גם בזה רב יתרון גבר חכם בעוז על בני דורו לעמול בכל כחותיו ולדרוש בלי מורה ומנהל גם מספרים מוזרים לו, בכל אשר יוכל לעמוד מהם על איזו מלה בירושלמי ומדרשים, ותושע לו בינתו לדעת מן השואת המקראות בעברית ויונית כל הנחוץ לענינו, ורק המלה אשר לא מצא שם היה מוכרח להתיגע ולטרוח עד אשר נודעה לו מפי המבינים, ומלה כזאת הנמצאה רק בספרי יונים הקדמונים, ולא בתרגומי התורה של היהודים בארץ יון, קרא „לשון גראמאטיקו", ר"ל הנכתב עפ"י דקדוק וצחות, לא בלשון המוני, כמו התרגומים⟦15⟧. 
+
+E1: Therefore a wise and upright soul, which knows how to weigh every thing according to the time and the place, will bless him and praise him still more.
+E2: For it will see in this too the great advantage of a wise man in strength [Prov 24:5] over the men of his generation: to labour with all his powers and to search, without teacher and guide, even in books that were strange to him, wherever he could learn from them the sense of some word in the Yerushalmi and the midrashim.
+E3: His understanding helped him to know, from the comparison of the verses in Hebrew and in Greek, all that was necessary for his subject; and only for a word that he did not find there was he forced to toil and take pains until it became known to him from the mouth of those who understood.
+E4: Such a word, found only in the books of the ancient Greeks and not in the translations of the Torah of the Jews in the land of Greece, he called "the language of *grammatiko*", that is, what is written according to grammar and purity of style, not in the common language, like the translations {15}.
+
+======== J2  (u7, 6 E)
+Hebrew:
+הן אמנם רב תודות נכונו לו מאת כל הוגה בספרים, כי הקל על המעיין מאד בהמציא לכל ערך תיבה אשכנזית המתדמה אליו וברשימות אותיות נכריות, וגם הרבה פעמים הטיב לדבר בהערות⟦71⟧, ויען ידעתי יקרת הזמן ורגעיו, וכי די לאדם להשתמש במעט עתותיו אשר חננו יוצרו להשלמת נפשו ורוחו, ובפרט בימינו, לו ירצה איש לכלות זמנו בהשגות על ספרים חדשים לבקרים בלשון עבר, ידיעות אין די באר אותם, לכן חשבתי להתעלם ג"כ מכל חסרון הנמצא בחבור זה, ואמרתי: על כל שגיאה תכסה אהבה לעושה טוב בקרב עמו; לולא שמעתי בשם המחבר אשר אמר עם הספר גם בפה מלא, כי בדעתו לעשות בקרוב מהדורא שניה מחבור זה, אז דברתי אל לבי, ואל אלהים הוא יודע את קרבי! 
+
+E1: Now indeed many thanks are due to him from everyone who studies books, for he made the work of the student much easier when he provided for every entry a German word that corresponds to it, and by the notations in foreign letters; and many times also he spoke well in the notes {71}.
+E2: I know the value of time and of its moments, and that it is enough for a man to use the few hours that his Maker has granted him for the perfection of his soul and his spirit; and in our days in particular, if a man should wish to spend his time on criticisms of the books that are new every morning [Lam 3:23] in the Hebrew language, sheets would not be enough to set them out ⚠6.
+E3: Therefore I thought to pass over every defect found in this work also, and I said: love will cover every error [Prov 10:12] for one who does good in the midst of his people.
+E4: But I heard in the name of the author that he has said, in writing and also by word of mouth ⚠7, that he intends to make a second edition of this work soon.
+E5: Then I spoke to my heart
+E6: — and God, He knows my inward parts!

@@ -13,6 +13,8 @@ English translation beside it, paragraph by paragraph.
 | Raw text | archive.org's Tesseract text, one file per image: `data/he_raw_ia/nNNN.txt` (images 3–139). Many letter errors; not a checked text. |
 | Checked Hebrew | pp. 9–18 (`data/he/pNNN.txt`), read line by line against the scan. Misprints are kept as printed. |
 | Translation | Part 1: the main text of the biography (pp. 9–18), 18 paragraphs, with Rapoport's note calls 1–96. |
+| Sentence view | Part 1: 117 sentence pairs (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
+| Page images | `docs/scans/pNNN.jpg`: 900 px wide, greyscale, made by `scripts/make_scans.py` from the page images on disk. |
 | Next | Rapoport's notes, pp. 18–127: most of the work. |
 
 ## Open points of Part 1

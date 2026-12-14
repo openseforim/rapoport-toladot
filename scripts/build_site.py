@@ -10,7 +10,8 @@ Hebrew: checked pages data/he/pNNN.txt (NNN = the printed page), line for line a
   'N)'       Rapoport's call to his note N (his notes are numbered through the whole biography)
 English: data/en/part-NN.en.txt, one block per Hebrew unit, blank lines between; a call is {N};
 ⚠n uncertain, explained in part-NN.notes.json.
-(Model: frankel-darkhe/scripts/build_site.py. Not here yet: the notes themselves, sentence pairs.)"""
+Sentence pairs: data/seg/part-NN.seg.json (scripts/seg_align.py). Page images: docs/scans (scripts/make_scans.py).
+(Model: frankel-darkhe/scripts/build_site.py.)"""
 import html
 import json
 import re
@@ -31,6 +32,7 @@ sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
 import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
 HEAD = oslib.HEAD
 read_blocks, split_spec, italics = oslib.read_blocks, oslib.split_spec, oslib.italics
+seg_hash, seg_split = oslib.seg_hash, oslib.seg_split
 
 # a call: a number and ')' right after a word or a mark; not a page reference "(ד' 21)", "צד 21)", "דף 21)"
 CALL = re.compile(r"(?<=[א-ת׳״'\"“”„),?!.:;])(?<!ד')(?<!צד)(?<!דף)\s?(\d{1,3})\)")
@@ -49,7 +51,7 @@ def fmt_he(text):
 
     def box(m):
         stem = m.group(1)
-        return (f'<a class="scanlink" href="{C.scan_url(stem)}" data-scan-img="{C.scan_img(stem)}" '
+        return (f'<a class="scanlink" href="{C.scan_url(stem)}" data-scan-img="scans/{stem}.jpg" '
                 f'data-scan-label="p. {page_label(stem)}" title="Page {page_label(stem)} ({C.SCAN_NAME})">p. {page_label(stem)}</a>')
     out = TOK.sub(box, out)
     return re.sub(r"⟦(\d+)⟧", lambda m: call_html(m.group(1)), out)
@@ -93,8 +95,8 @@ def parse_pages(stems):
     return units, calls
 
 
-def fmt_en(text):
-    text = cite.link_outside_osv(italics(e(text, quote=False)), "")
+def fmt_en(text, before=""):
+    text = cite.link_outside_osv(italics(e(text, quote=False)), before)
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
     text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1)), text)
     return re.sub(r"\s*⚠(\d+)", r' <a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
@@ -116,7 +118,11 @@ def part_page(num):
         hc, xc = re.findall(r"⟦(\d+)⟧", h), re.findall(r"\{(\d{1,3})\}", x)
         if sorted(hc) != sorted(xc):
             sys.exit(f"part {num}, row {i}: calls in the Hebrew {hc}, in the English {xc}")
+    for stem in dict.fromkeys(split_spec(s)[0] for s in stems):
+        if not (DOCS / "scans" / f"{stem}.jpg").exists():
+            sys.exit(f"part {num}: no page image docs/scans/{stem}.jpg; run scripts/make_scans.py")
     rows, cur = [], None
+    segs = oslib.seg_rows(ROOT, num)
     for i, ((kind, h), x) in enumerate(zip(units, en), 1):
         cls = "row head" if kind == "h" else "row"
         starts = [m.group(1) for m in TOK.finditer(h)]
@@ -124,8 +130,20 @@ def part_page(num):
         cur = starts[-1] if starts else cur
         nums = [page_label(x) for x in pg]
         lab = f"row {i}, " + (f"p. {nums[0]}" if len(nums) == 1 else f"pp. {nums[0]}–{nums[-1]}")
+        sg = segs.get(f"u{i}")
+        if sg and (sg["he"] != seg_hash(h) or sg["en"] != seg_hash(x)):
+            print(f"part {num}: row u{i} changed since it was aligned; shown as one paragraph (run scripts/seg_align.py)")
+            sg = None
+        if sg:
+            hp, ep = seg_split(h, sg["he_cuts"]), seg_split(x, sg["en_cuts"])
+            he_html = " ".join(f'<span class="s" data-s="{k}">{fmt_he(s)}</span>' for k, s in enumerate(hp, 1))
+            en_html = " ".join(f'<span class="s" data-s="{k}">{fmt_en(s, " ".join(ep[:k - 1]))}</span>'
+                               for k, s in enumerate(ep, 1))
+            cls += " segd"
+        else:
+            he_html, en_html = fmt_he(h), fmt_en(x)
         rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln" href="#u{i}">{i}</a>'
-                    f'<p class="en">{fmt_en(x)}</p><p class="he" lang="he" dir="rtl">{fmt_he(h)}</p></div>')
+                    f'<p class="en">{en_html}</p><p class="he" lang="he" dir="rtl">{he_html}</p></div>')
     marks = set(re.findall(r"⚠(\d+)", " ".join(en)))
     if marks - set(warn):
         sys.exit(f"part {num}: notes missing for ⚠{sorted(marks - set(warn))}")
