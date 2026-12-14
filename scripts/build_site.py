@@ -248,7 +248,8 @@ def part_units(num, notes=None):
 
 def fmt_en(text, before="", here=()):
     # the mark of a printed footnote, "*)", is not the star of italics
-    text = cite.link_outside_osv(italics(e(text, quote=False).replace("*)", "\u2217)")), before).replace("\u2217)", "*)")
+    text = re.sub(r"(?<![^\s(])\*\)", "\u2217)", e(text, quote=False))      # only a star that stands alone
+    text = cite.link_outside_osv(italics(text), before).replace("\u2217)", "*)")
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
     text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1), here, True), text)
     return re.sub(r"\s*⚠(\d+)", r' <a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
