@@ -1,15 +1,22 @@
-"""Build the reader: docs/part-NN.html per translated part, docs/index.html, docs/background.html (if any),
-docs/work.json. The settings are in scripts/config.py; the page map of the scan is scripts/pages.py.
+"""Build the reader: docs/part-NN.html per part, docs/index.html, docs/background.html (if any), docs/work.json.
+The settings are in scripts/config.py; the page map of the scan is scripts/pages.py.
 
   py -3.13 -I scripts/build_site.py            the whole reader
   py -3.13 -I scripts/build_site.py --show 1   the Hebrew units of part 1, as the build sees them
+  py -3.13 -I scripts/build_site.py --plan     the paragraphs of the text with their calls, and the size of each note
+
+Layout: a part is a run of paragraphs of the biography (config.PARTS: first and last paragraph), and below them
+Rapoport's notes that those paragraphs call, as rows of their own (owner, 14-Dec-2026: the notes under the text,
+not at the end). The notes of a part are shown when all of them are checked and translated.
 
 Hebrew: checked pages data/he/pNNN.txt (NNN = the printed page), line for line as printed, with marks:
   '# text'   a heading, one unit each ('#+ text': the second printed line of the heading)
   blank line a paragraph break (paragraphs run on across pages)
-  'N)'       Rapoport's call to his note N (his notes are numbered through the whole biography)
-English: data/en/part-NN.en.txt, one block per Hebrew unit, blank lines between; a call is {N};
-⚠n uncertain, explained in part-NN.notes.json.
+  'N)'       in the text (pp. 9-18): Rapoport's call to his note N; in the notes (pp. 18-127), at the start of a
+             paragraph: the beginning of note N
+English: data/en/main.en.txt, one block per paragraph of the text (a call is {N}; ⚠n uncertain, explained in
+main.notes.json); data/work/uNN.json, the agents' units of the notes. scripts/n_assemble.py makes from them
+data/en/part-NN.en.txt and part-NN.notes.json (text rows, then note rows), which this script reads.
 Sentence pairs: data/seg/part-NN.seg.json (scripts/seg_align.py). Page images: docs/scans (scripts/make_scans.py).
 (Model: frankel-darkhe/scripts/build_site.py.)"""
 import html
@@ -26,7 +33,9 @@ import cite  # noqa: E402  (citations -> Sefaria links, as in the Frankel reader
 DOCS = ROOT / "docs"
 e = html.escape
 TOK = re.compile(r"\{page:(p\d{3})\}")
-PARTS = C.PARTS
+PARTS = C.PARTS          # number -> (title, subtitle, first paragraph, last paragraph)
+NOTE_START = re.compile(r"^(?:\{page:p\d{3}\} )?(\d{1,3})\) ")
+NOTES_FIRST, NOTES_LAST = 18, 127
 
 sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
 import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
@@ -42,11 +51,7 @@ def page_label(stem):
     return str(int(stem[1:]))
 
 
-def call_html(n):
-    return f'<sup class="fn" title="Rapoport\'s note {n} (not yet in this reader)">{n}</sup>'
-
-
-def fmt_he(text):
+def fmt_he(text, here=()):
     out = e(text, quote=False)
 
     def box(m):
@@ -54,10 +59,19 @@ def fmt_he(text):
         return (f'<a class="scanlink" href="{C.scan_url(stem)}" data-scan-img="scans/{stem}.jpg" '
                 f'data-scan-label="p. {page_label(stem)}" title="Page {page_label(stem)} ({C.SCAN_NAME})">p. {page_label(stem)}</a>')
     out = TOK.sub(box, out)
-    return re.sub(r"⟦(\d+)⟧", lambda m: call_html(m.group(1)), out)
+    return re.sub(r"⟦(\d+)⟧", lambda m: call_html(m.group(1), here, False), out)
 
 
-def parse_pages(stems):
+def call_html(n, here, anchor):
+    """A call to note n. `here`: the notes shown on this page. The English call carries the id that the note's
+    back link goes to."""
+    ident = f' id="fnref-{n}"' if anchor else ""
+    if int(n) in here:
+        return f'<sup class="fn"{ident}><a href="#fn-{n}" title="Rapoport\'s note {n}">{n}</a></sup>'
+    return f'<sup class="fn"{ident} title="Rapoport\'s note {n} (not yet in this reader)">{n}</sup>'
+
+
+def parse_pages(stems, find_calls=True):
     """Units (('h'|'p', text)) of a run of checked pages, and the list of the calls in them."""
     units, para, calls = [], [], []
     for spec in stems:
@@ -74,7 +88,7 @@ def parse_pages(stems):
             def num(m):
                 calls.append(int(m.group(1)))
                 return f"⟦{m.group(1)}⟧"
-            s = CALL.sub(num, s)
+            s = CALL.sub(num, s) if find_calls else s
             if first and s:
                 s = f"{{page:{stem}}} " + s
                 first = False
@@ -95,73 +109,202 @@ def parse_pages(stems):
     return units, calls
 
 
-def fmt_en(text, before=""):
+def with_pages(units):
+    """[(kind, text, page on which the unit begins)]"""
+    out, cur = [], None
+    for kind, h in units:
+        starts = [m.group(1) for m in TOK.finditer(h)]
+        out.append((kind, h, starts[0] if h.startswith("{page:") else cur))
+        cur = starts[-1] if starts else cur
+    return out
+
+
+_cache = {}
+
+
+def split_at(items, side):
+    """Cut the paragraphs named in config.SPLITS (a long paragraph that is shown over more than one part) before
+    each anchor. `items`: the texts of all paragraphs; `side`: 0 for the Hebrew anchors, 1 for the English."""
+    out = []
+    for i, t in enumerate(items, 1):
+        for anchors in C.SPLITS.get(i, []):
+            k = t.find(anchors[side])
+            if k < 0 or t.count(anchors[side]) != 1:
+                sys.exit(f"paragraph {i}: the anchor {anchors[side]!r} must be there once")
+            out.append(t[:k].rstrip())
+            t = t[k:]
+        out.append(t)
+    return out
+
+
+def main_units():
+    """The paragraphs of the biography (pp. 9-18), a long one cut as config.SPLITS says:
+    [(kind, text, start page)]."""
+    if "main" not in _cache:
+        units = parse_pages(C.MAIN_STEMS)[0]
+        kinds = []
+        for i, (kind, _) in enumerate(units, 1):
+            kinds += [kind] * (len(C.SPLITS.get(i, [])) + 1)
+        _cache["main"] = with_pages(list(zip(kinds, split_at([h for _, h in units], 0))))
+    return _cache["main"]
+
+
+def notes_units():
+    """The paragraphs of the notes (pp. 18-79) that are checked AND translated: [(note number or None, start page,
+    text)].
+    A note begins a paragraph with 'N) '. The run of pages stops at the first page with no file; the count of
+    translated paragraphs is data/en/notes.count (written by scripts/n_assemble.py)."""
+    if "notes" not in _cache:
+        stems = [f"p{NOTES_FIRST:03d}+1"]
+        for p in range(NOTES_FIRST + 1, NOTES_LAST + 1):
+            if not (ROOT / "data" / "he" / f"p{p:03d}.txt").exists():
+                break
+            stems.append(f"p{p:03d}")
+        out, heads = [], 0
+        for kind, h, page in with_pages(parse_pages(stems, find_calls=False)[0]):
+            if kind == "h":      # the first heading opens the notes; the next one (p. 79) opens the word lists
+                heads += 1
+                if heads == 2:
+                    _cache["notes_ended"] = True
+                    break
+            if kind == "p":
+                m = NOTE_START.match(h)
+                out.append((int(m.group(1)) if m else None, page or f"p{NOTES_FIRST:03d}", h))
+        _cache["notes_all"] = out
+        f = ROOT / "data" / "en" / "notes.count"
+        _cache["notes"] = out[:int(f.read_text()) if f.exists() else 0]
+    return _cache["notes"]
+
+
+def notes_all():
+    notes_units()
+    return _cache["notes_all"]
+
+
+def complete_notes(units=None):
+    """{note number: [(start page, text)]} of the notes whose end is known (a later note begins, or the last page
+    of the notes is reached)."""
+    units = notes_units() if units is None else units
+    out, cur = {}, None
+    for n, page, h in units:
+        cur = n if n is not None else cur
+        if cur is not None:
+            out.setdefault(cur, []).append((page, h))
+    done_to_end = _cache.get("notes_ended", False) and len(units) == len(notes_all())
+    if out and not done_to_end:
+        out.pop(max(out))
+    return out
+
+
+def part_units(num, notes=None):
+    """The rows of a part: [(kind, text, start page)], kind 'h'/'p' for the text and 'n' for a paragraph of a
+    note; and the list of the notes shown. The notes are shown only if all the notes called in the part are
+    complete."""
+    a, b = PARTS[num][2], PARTS[num][3]
+    text = main_units()[a - 1:b]
+    calls = [int(x) for _, h, _ in text for x in re.findall(r"⟦(\d+)⟧", h)]
+    done = complete_notes() if notes is None else notes
+    rows, shown = list(text), []
+    if calls and all(n in done for n in calls):
+        shown = sorted(set(calls))
+        for n in shown:
+            rows += [("n", h, page) for page, h in done[n]]
+    return rows, shown
+
+
+def fmt_en(text, before="", here=()):
     text = cite.link_outside_osv(italics(e(text, quote=False)), before)
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
-    text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1)), text)
+    text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1), here, True), text)
     return re.sub(r"\s*⚠(\d+)", r' <a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
 
 
 def part_page(num):
-    title, subtitle, stems = PARTS[num]
-    units, calls = parse_pages(stems)
+    title, subtitle = PARTS[num][0], PARTS[num][1]
+    units, shown = part_units(num)
+    here = set(shown)
     en = read_blocks(ROOT / "data" / "en" / f"part-{num:02d}.en.txt")
     warn = json.loads((ROOT / "data" / "en" / f"part-{num:02d}.notes.json").read_text(encoding="utf-8"))
     if len(units) != len(en):
-        sys.exit(f"part {num}: Hebrew {len(units)} units, English {len(en)}")
-    en_calls = [int(x) for x in re.findall(r"\{(\d{1,3})\}", "\n".join(en))]
-    if sorted(calls) != sorted(en_calls):
-        he_only = sorted(set(calls) - set(en_calls)); en_only = sorted(set(en_calls) - set(calls))
-        sys.exit(f"part {num}: note calls differ: only in the Hebrew {he_only}, only in the English {en_only}; "
-                 f"Hebrew {len(calls)}, English {len(en_calls)}")
-    for (kind, h), x, i in zip(units, en, range(1, len(en) + 1)):
-        hc, xc = re.findall(r"⟦(\d+)⟧", h), re.findall(r"\{(\d{1,3})\}", x)
-        if sorted(hc) != sorted(xc):
-            sys.exit(f"part {num}, row {i}: calls in the Hebrew {hc}, in the English {xc}")
-    for stem in dict.fromkeys(split_spec(s)[0] for s in stems):
+        sys.exit(f"part {num}: Hebrew {len(units)} rows, English {len(en)} (run scripts/n_assemble.py)")
+    for i, ((kind, h, _), x) in enumerate(zip(units, en), 1):
+        if kind != "n":
+            hc, xc = re.findall(r"⟦(\d+)⟧", h), re.findall(r"\{(\d{1,3})\}", x)
+            if sorted(hc) != sorted(xc):
+                sys.exit(f"part {num}, row {i}: calls in the Hebrew {hc}, in the English {xc}")
+    stems = list(dict.fromkeys(s for _, h, page in units for s in [page] + [m.group(1) for m in TOK.finditer(h)]))
+    for stem in stems:
         if not (DOCS / "scans" / f"{stem}.jpg").exists():
-            sys.exit(f"part {num}: no page image docs/scans/{stem}.jpg; run scripts/make_scans.py")
-    rows, cur = [], None
+            sys.exit(f"part {num}: no page image docs/scans/{stem}.jpg; run scripts/make_scans.py {stem}")
+    rows, in_notes = [], False
     segs = oslib.seg_rows(ROOT, num)
-    for i, ((kind, h), x) in enumerate(zip(units, en), 1):
-        cls = "row head" if kind == "h" else "row"
+    for i, ((kind, h, page), x) in enumerate(zip(units, en), 1):
+        cls = "row head" if kind == "h" else "row fnrow" if kind == "n" else "row"
         starts = [m.group(1) for m in TOK.finditer(h)]
-        pg = ([cur] if cur and not h.startswith("{page:") else []) + starts
-        cur = starts[-1] if starts else cur
-        nums = [page_label(x) for x in pg]
-        lab = f"row {i}, " + (f"p. {nums[0]}" if len(nums) == 1 else f"pp. {nums[0]}–{nums[-1]}")
+        nums = [page_label(s) for s in ([] if h.startswith("{page:") else [page]) + starts]
+        pp = f"p. {nums[0]}" if len(nums) == 1 else f"pp. {nums[0]}–{nums[-1]}"
+        lab, anchor, ln = f"row {i}, {pp}", "", str(i)
+        nm = NOTE_START.match(h) if kind == "n" else None
+        if kind == "n" and not in_notes:
+            in_notes = True
+            rows.append(f'<h2 class="fnhead" id="rapoport-notes">{C.NOTES_HEAD}</h2>')
+        if nm:
+            n = nm.group(1)
+            lab = f"note {n}, {pp}"
+            anchor = (f' <a class="fnback" href="#fnref-{n}" title="Back to the place of note {n} in the text">'
+                      f'↩ back to the text</a>')
+            ln = f'{n}<span aria-hidden="true"> ↩</span>'
+        elif kind == "n":
+            lab = f"note, row {i}, {pp}"
+            ln = "·"
         sg = segs.get(f"u{i}")
         if sg and (sg["he"] != seg_hash(h) or sg["en"] != seg_hash(x)):
             print(f"part {num}: row u{i} changed since it was aligned; shown as one paragraph (run scripts/seg_align.py)")
             sg = None
         if sg:
             hp, ep = seg_split(h, sg["he_cuts"]), seg_split(x, sg["en_cuts"])
-            he_html = " ".join(f'<span class="s" data-s="{k}">{fmt_he(s)}</span>' for k, s in enumerate(hp, 1))
-            en_html = " ".join(f'<span class="s" data-s="{k}">{fmt_en(s, " ".join(ep[:k - 1]))}</span>'
+            he_html = " ".join(f'<span class="s" data-s="{k}">{fmt_he(s, here)}</span>' for k, s in enumerate(hp, 1))
+            en_html = " ".join(f'<span class="s" data-s="{k}">{fmt_en(s, " ".join(ep[:k - 1]), here)}</span>'
                                for k, s in enumerate(ep, 1))
             cls += " segd"
         else:
-            he_html, en_html = fmt_he(h), fmt_en(x)
-        rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln" href="#u{i}">{i}</a>'
-                    f'<p class="en">{en_html}</p><p class="he" lang="he" dir="rtl">{he_html}</p></div>')
+            he_html, en_html = fmt_he(h, here), fmt_en(x, "", here)
+        ident = f' id="fn-{nm.group(1)}"' if nm else ""
+        href = f"#fnref-{nm.group(1)}" if nm else f"#u{i}"
+        rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln"{ident} href="{href}">{ln}</a>'
+                    f'<p class="en">{en_html}{anchor}</p><p class="he" lang="he" dir="rtl">{he_html}</p></div>')
     marks = set(re.findall(r"⚠(\d+)", " ".join(en)))
     if marks - set(warn):
         sys.exit(f"part {num}: notes missing for ⚠{sorted(marks - set(warn))}")
     warn_rows = "\n".join(f'<li id="n{k}"><a href="#r{k}">⚠{k}</a> <span lang="he" dir="rtl" class="he-inline">{e(v["he"])}</span>'
                           f' — {cite.link(italics(e(v["note"], quote=False)))}</li>' for k, v in warn.items())
-    pages = ", ".join(page_label(s) for s in dict.fromkeys(split_spec(x)[0] for x in stems))
+    text_pages = [page_label(s) for s in dict.fromkeys(
+        s for k, h, page in units if k != "n" for s in [page] + [m.group(1) for m in TOK.finditer(h)])]
+    pages = text_pages[0] if len(text_pages) == 1 else f"{text_pages[0]}–{text_pages[-1]}"
+    note_pages = [page_label(s) for s in dict.fromkeys(
+        s for k, h, page in units if k == "n" for s in [page] + [m.group(1) for m in TOK.finditer(h)])]
+    calls = sorted({int(c) for k, h, _ in units if k != "n" for c in re.findall(r"⟦(\d+)⟧", h)})
+    if shown:
+        about_notes = (f"The small numbers are Rapoport's calls to his notes; notes {shown[0]}–{shown[-1]} "
+                       f"(pp. {note_pages[0]}–{note_pages[-1]} of the print) follow the text on this page, one row "
+                       f"for each paragraph, and ↩ goes back to the call.")
+    elif calls:
+        about_notes = ("The small numbers are Rapoport's calls to his notes. The notes of this part are not in "
+                       "the reader yet.")
+    else:
+        about_notes = ""
     page = HEAD.format(title=f"{e(title)} — {C.SHORT}") + f"""<header class="chapter">
 <nav class="crumb" aria-label="Parts"><span><a href="index.html">All parts</a> · Part {num}</span></nav>
 <p class="title-he" lang="he" dir="rtl">{C.TITLE_HE}</p>
 <h1>{e(title)}</h1>
 <p class="sub">{e(subtitle)}</p>
 <details class="about"><summary>About this text</summary>
-<p class="meta">Pp. {pages} ({C.EDITION}). One row is one heading or one paragraph of the print. The small numbers
-are Rapoport's calls to his notes, which are not in this reader yet. Boxes marked "p. N" in the Hebrew show where a
-printed page begins; they link to {C.SCAN_NAME}, and the <b>Scan</b> button at the top shows the page beside the
-text. References in <span class="ref">[gray brackets]</span> are the translator's.
-<a class="warn" href="#notes">⚠</a> marks an uncertain rendering. The Hebrew was checked against the scan line by
-line; spelling and abbreviations are as printed.</p>
+<p class="meta">Text: pp. {pages} ({C.EDITION}). One row is one heading or one paragraph of the print.
+{about_notes} Boxes marked "p. N" in the Hebrew show where a printed page begins; they link to {C.SCAN_NAME}, and
+the <b>Scan</b> button at the top shows the page beside the text. References in
+<span class="ref">[gray brackets]</span> are the translator's. <a class="warn" href="#notes">⚠</a> marks an
+uncertain rendering. The Hebrew was checked against the scan line by line; spelling and abbreviations are as
+printed.</p>
 </details>
 </header>
 <main class="prose">
@@ -175,24 +318,41 @@ line; spelling and abbreviations are as printed.</p>
 </html>
 """
     (DOCS / f"part-{num:02d}.html").write_text(page, encoding="utf-8")
-    print(f"wrote docs/part-{num:02d}.html: {len(units)} units, {len(calls)} note calls")
+    print(f"wrote docs/part-{num:02d}.html: {len(units)} rows, calls {calls[0] if calls else '-'}–{calls[-1] if calls else '-'}, "
+          + (f"notes {shown[0]}–{shown[-1]} shown" if shown else "notes not shown"))
     return len(units)
 
 
 def show(num):
-    units, calls = parse_pages(PARTS[num][2])
-    for i, (kind, h) in enumerate(units, 1):
-        print(f"--- {i} [{kind}] {len(h)} chars\n{h}\n")
-    print("calls:", calls)
-    miss = [n for n in range(min(calls), max(calls) + 1) if n not in calls] if calls else []
-    print("numbers with no call between the first and the last:", miss)
+    units, shown = part_units(num)
+    for i, (kind, h, page) in enumerate(units, 1):
+        print(f"--- {i} [{kind}] starts {page}, {len(h)} chars\n{h}\n")
+    print("notes shown:", shown)
+
+
+def plan():
+    """The paragraphs of the text with their calls, and the size of each note (to choose the parts)."""
+    sizes = {n: sum(len(h) for _, h in rows) for n, rows in complete_notes(notes_all()).items()}
+    tr = set(complete_notes())
+    print("paragraph: characters of the text | calls | characters of their notes (checked Hebrew), ? = not checked yet")
+    for i, (kind, h, page) in enumerate(main_units(), 1):
+        calls = [int(x) for x in re.findall(r"⟦(\d+)⟧", h)]
+        known = sum(sizes.get(n, 0) for n in calls)
+        miss = [n for n in calls if n not in sizes]
+        print(f"{i:>2} [{kind}] {page} {len(h):>5} | {calls[0] if calls else '-'}–{calls[-1] if calls else '-'} "
+              f"| {known:>6}{' ?' + str(len(miss)) if miss else ''}")
+    print("notes checked:", ", ".join(f"{n}:{s}" for n, s in sizes.items()))
+    print("notes translated:", f"{min(tr)}–{max(tr)}" if tr else "none")
 
 
 def main():
     if "--show" in sys.argv:
         return show(int(sys.argv[sys.argv.index("--show") + 1]))
+    if "--plan" in sys.argv:
+        return plan()
     DOCS.mkdir(exist_ok=True)
-    counts = {k: part_page(k) for k in sorted(PARTS)}
+    for k in sorted(PARTS):
+        part_page(k)
     oslib.index_page(ROOT, DOCS, C, oslib.toc_parts(PARTS, C.REST))
     oslib.background_page(ROOT, DOCS, C)
     oslib.work_json(DOCS, C.WORK)

@@ -1,6 +1,10 @@
 # page images, OCR runs and experiments (large or reproducible)
 data/pages/
 data/work/u*/
+data/work/crops/
+data/work/*.txt
+data/work/*.py
+data/seg/*.dump.txt
+data/seg/*.refjobs.txt
 logs/
 __pycache__/
-data/work/

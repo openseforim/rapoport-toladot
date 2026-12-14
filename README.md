@@ -4,24 +4,28 @@ An [Open Seforim](https://openseforim.org/rapoport-toladot/) reader: the Hebrew 
 Rabbi Nathan ben Jehiel of Rome, the author of the *Arukh*, from the Warsaw 1913 edition of the *Toladot*, with an
 English translation beside it, paragraph by paragraph.
 
-## State (13-Dec-2026)
+## State (14-Dec-2026)
 
 | Step | State |
 |---|---|
 | Scan | archive.org [toladotkerakh1el12rapo](https://archive.org/details/toladotkerakh1el12rapo) (North Carolina copy, 484 images). |
 | Page map | pp. V–VIII and 9–127: `scripts/pages.py`. The scan has the two pages of each opening in the wrong order. |
-| Raw text | archive.org's Tesseract text, one file per image: `data/he_raw_ia/nNNN.txt` (images 3–139). Many letter errors; not a checked text. |
-| Checked Hebrew | pp. 9–18 (`data/he/pNNN.txt`), read line by line against the scan. Misprints are kept as printed. |
-| Translation | Part 1: the main text of the biography (pp. 9–18), 18 paragraphs, with Rapoport's note calls 1–96. |
-| Sentence view | Part 1: 117 sentence pairs (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
+| Raw text | archive.org's Tesseract text, one file per image: `data/he_raw_ia/nNNN.txt`. Many letter errors; not a checked text. |
+| Checked Hebrew | pp. 9–83 (`data/he/pNNN.txt`), read line by line against the scan. Misprints are kept as printed. |
+| Translation | The biography (pp. 9–18) and Rapoport's 96 notes to it (pp. 18–79). |
+| Layout | Nine parts. Each part has its paragraphs of the biography and, under them, the notes that they call (the print has all the notes after the text). Paragraph 4 of the print is shown over Parts 3–5, cut at the ends of sentences (`SPLITS` in `scripts/config.py`). |
+| Sentence view | All nine parts (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
 | Page images | `docs/scans/pNNN.jpg`: 900 px wide, greyscale, made by `scripts/make_scans.py` from the page images on disk. |
-| Next | Rapoport's notes, pp. 18–127: most of the work. |
+| Next | The word lists after the notes, pp. 79–127 (first: the words of the *Arukh* that Landau did not copy or explain exactly). |
 
-## Open points of Part 1
+## Open points
 
-- The marked places (⚠) on the page: the family abbreviation עכ"ו, ידיעות / יריעות on p. 14, and others.
-- Some damaged letters were read by the sense (p. 10 יוכל, p. 13 בכל מדע, p. 17 ראוי, p. 18 ששם).
-- Bible references in gray brackets are the translator's; Rapoport gives none.
+- The marked places (⚠) on each page: doubtful readings, references that look wrong (kept as printed), unresolved
+  abbreviations.
+- Damaged letters were read by the sense; the agents' reports are in `data/work/uNN.json` (`report`).
+- Bible references in gray brackets are the translator's; Rapoport gives few.
+- The notes were translated by 12 agents in parallel (5 pages each): the spelling of some names can differ
+  between notes and needs one pass.
 
 ## Method
 
@@ -32,6 +36,7 @@ Claude (Anthropic), directed and reviewed by Ezra Brand. It is close and literal
 
 - `data/he/` checked Hebrew, one file per printed page, one file line per printed line.
 - `data/en/` the English of each part and its notes on doubtful places.
+- `data/work/uNN.json` the agents' units of the notes (English rows); `scripts/n_assemble.py` makes the part files from them and from `data/en/main.en.txt`.
 - `scripts/build_site.py` writes `docs/` (it needs the `openseforim-site` clone beside this one).
 - `scripts/serve.py` local preview.
 

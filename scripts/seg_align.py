@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import build_site as B  # noqa: E402
 import config as C  # noqa: E402
 
-PARTS = {n: {"title": v[0], "stems": v[2]} for n, v in C.PARTS.items()}
+PARTS = {n: {"title": v[0]} for n, v in B.PARTS.items()}
 OPEN, CLOSE = "([{⟦", ")]}⟧"
 CLOSERS = set(")]”’\"'»")
 # English words that end with a period but do not end a sentence
@@ -122,11 +122,11 @@ def pieces(text, cs):
 
 def rows_of(num):
     """[(row id, Hebrew unit text, English block)] for the paragraph rows of a part (headings are left out)."""
-    units, _ = B.parse_pages(PARTS[num]["stems"])
+    units = B.part_units(num)[0]
     en = B.read_blocks(ROOT / "data" / "en" / f"part-{num:02d}.en.txt")
     if len(en) != len(units):
         sys.exit(f"part {num}: {len(units)} Hebrew units, {len(en)} English blocks")
-    return [(f"u{i}", he, x) for i, ((kind, he), x) in enumerate(zip(units, en), 1) if kind == "p"]
+    return [(f"u{i}", he, x) for i, ((kind, he, _), x) in enumerate(zip(units, en), 1) if kind in ("p", "n")]
 
 
 def split_row(he, en):

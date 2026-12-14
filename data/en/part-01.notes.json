@@ -1,10 +1,98 @@
 {
- "1": {"he": "ממשפחת עכ\"ו", "note": "The abbreviation of the family name is not resolved here and is left in Hebrew. Rapoport's note 1 says that the family name is found in *Shalshelet ha-Kabbalah*."},
- "2": {"he": "„בְּטִיַּת\"", "note": "The word is printed with vowel points; the transliteration follows them. A small dot in the yod can be a mark of the print and not a dagesh."},
- "3": {"he": "ר' משה הנפוסי", "note": "The byname is transliterated as printed; its sense is not determined here. See Rapoport's note 39 when it is translated."},
- "4": {"he": "כמבין כהדיוט", "note": "The first letter of the second word can be read as כ or ב on the scan. Translated as 'the learned as the simple'."},
- "5": {"he": "והשמטות מפני מוראה", "note": "Literally 'omissions because of its fear'. The sense is probably omissions made out of fear of the censorship; Rapoport's note 67 should decide it."},
- "6": {"he": "ידיעות אין די באר אותם", "note": "Printed ידיעות ('pieces of knowledge'); the sense asks for יריעות, 'sheets (of writing)', and the translation follows that. The letters ד and ר are very alike in this type."},
- "7": {"he": "אשר אמר עם הספר גם בפה מלא", "note": "The phrase אמר עם הספר is from Esth 9:25 ('he commanded by letters'). Understood here as: he said it in writing (in the book) and also openly by word of mouth."},
- "8": {"he": "כי תִוָדַע בקורת זאת בעלים אשכנזים", "note": "עלים, 'leaves', is understood as periodicals or journals in the German language."}
+ "1": {
+  "he": "ממשפחת עכ\"ו",
+  "note": "The abbreviation of the family name is not resolved here and is left in Hebrew. Rapoport's note 1 says that the family name is found in *Shalshelet ha-Kabbalah*."
+ },
+ "2": {
+  "he": "צמח דוד ספאָליטן ... ממשפחת התפוחים",
+  "note": "Ẓemaḥ David here is the dictionary of David de Pomis of Spoleto (Venice 1587), not David Gans; 'the family of the Tappuḥim' is the de Pomis family. Translated literally."
+ },
+ "3": {
+  "he": "והיא פקיד ביתו",
+  "note": "The print has והיא ('she'), a misprint for והוא; kept in the Hebrew, translated 'he'."
+ },
+ "4": {
+  "he": "הגאון ר\"י פיק",
+  "note": "R. Isaiah Pick, also called Isaiah Berlin (ר\"י בערלין, רי\"ב below), the glossator of the She'iltot; ר\"י expanded as Isaiah on that basis."
+ },
+ "5": {
+  "he": "והחליפו מובנות בבלתי מובנות",
+  "note": "Literal; the sense is that the editors put words that were understood in place of rare ones (דמשכי for דמגיחי)."
+ },
+ "6": {
+  "he": "סימן נ\"ט",
+  "note": "The first letter of the number (p021, line 1) can be read נ or ג; read נ\"ט (59)."
+ },
+ "7": {
+  "he": "(פוסזעקקעל)",
+  "note": "German in Hebrew letters, printed with spaced letters; read פוסזעקקעל (perhaps Fußsöckel, 'foot-sock'). Kept as printed."
+ },
+ "8": {
+  "he": "א\"א להלום",
+  "note": "The print has להלום, a misprint for לחלום ('to dream'); kept in the Hebrew."
+ },
+ "9": {
+  "he": "דילמא מושרא דחזא",
+  "note": "מושרא is not clear; left untranslated."
+ },
+ "10": {
+  "he": "גמרא דנדרים ט'",
+  "note": "The saying אי אפשר לחלום בלא דברים בטלים is in Nedarim 8a; the print has ט' (9). Kept."
+ },
+ "11": {
+  "he": "בערך אסטיס",
+  "note": "The final letter looks like a final mem (אסטים); read samekh by the sense (isatis, woad)."
+ },
+ "12": {
+  "he": "מררתא דכופיא",
+  "note": "The second letter can be read ד or ר (מרדתא); read מררתא ('gall') by the sense."
+ },
+ "13": {
+  "he": "ערך ענוה",
+  "note": "Printed with spaced letters ע נ ו ה; the entry in the Arukh is usually ענב. Kept as printed."
+ },
+ "14": {
+  "he": "שבארמית עניבה ובלה\"ק עניבה",
+  "note": "The second word is blurred on the image; it may differ in its last letter (e.g. an Aramaic form in -א). Read עניבה both times."
+ },
+ "15": {
+  "he": "ולאחד יקרא גוסק",
+  "note": "Literal; the sense of ולאחד is not clear (perhaps \"in short\" or \"in another form\")."
+ },
+ "16": {
+  "he": "(ע\"ז ל\"א א')",
+  "note": "Printed so. Samuel's words to Ḥiyya bar Rav (בר אוריאן) are in Berakhot 12a, as the next lines say; not found in Avodah Zarah 31a."
+ },
+ "17": {
+  "he": "דב בא מא\"י",
+  "note": "Printed דב, a misprint for רב (Rav, the father of Ḥiyya)."
+ },
+ "18": {
+  "he": "עף ופקס ה'",
+  "note": "Printed so; read as the entry פקס, the fifth of that name. The sense is not sure."
+ },
+ "19": {
+  "he": "הם עד\"ז",
+  "note": "Read עד\"ז (על דרך זה, \"of this kind\"); the last letter is damaged in the print."
+ },
+ "20": {
+  "he": "דף ע\"א ד'",
+  "note": "Read ד' as the fourth column of the leaf; perhaps folio 71, side d."
+ },
+ "21": {
+  "he": "הכי גרים בב\"ק",
+  "note": "Printed גרים (the second letter damaged), a misprint for גריס (\"reads\"); the same form is on p. 28."
+ },
+ "22": {
+  "he": "רק גרים במקומו",
+  "note": "Printed גרים, a misprint for גריס (\"reads\"), as on p. 27."
+ },
+ "23": {
+  "he": "יורד עמו לחיו שורף שליש תבואתו",
+  "note": "Sense of the Tosafot ruling unclear without the source; rendered literally. The print has לחיו here and לחיין in the next sentence."
+ },
+ "24": {
+  "he": "שגוסין",
+  "note": "Clear in the print, but the verb is not known to me; perhaps a misprint (שנועלין, “with which they lock”?)."
+ }
 }
