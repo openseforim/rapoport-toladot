@@ -1,10 +1,34 @@
 {
- "1": {"he": "ממשפחת עכ\"ו", "note": "The abbreviation of the family name is not resolved here and is left in Hebrew. Rapoport's note 1 says that the family name is found in *Shalshelet ha-Kabbalah*."},
- "2": {"he": "„בְּטִיַּת\"", "note": "The word is printed with vowel points; the transliteration follows them. A small dot in the yod can be a mark of the print and not a dagesh."},
- "3": {"he": "ר' משה הנפוסי", "note": "The byname is transliterated as printed; its sense is not determined here. See Rapoport's note 39 when it is translated."},
- "4": {"he": "כמבין כהדיוט", "note": "The first letter of the second word can be read as כ or ב on the scan. Translated as 'the learned as the simple'."},
- "5": {"he": "והשמטות מפני מוראה", "note": "Literally 'omissions because of its fear'. The sense is probably omissions made out of fear of the censorship; Rapoport's note 67 should decide it."},
- "6": {"he": "ידיעות אין די באר אותם", "note": "Printed ידיעות ('pieces of knowledge'); the sense asks for יריעות, 'sheets (of writing)', and the translation follows that. The letters ד and ר are very alike in this type."},
- "7": {"he": "אשר אמר עם הספר גם בפה מלא", "note": "The phrase אמר עם הספר is from Esth 9:25 ('he commanded by letters'). Understood here as: he said it in writing (in the book) and also openly by word of mouth."},
- "8": {"he": "כי תִוָדַע בקורת זאת בעלים אשכנזים", "note": "עלים, 'leaves', is understood as periodicals or journals in the German language."}
+ "1": {
+  "he": "ממשפחת עכ\"ו",
+  "note": "The abbreviation of the family name is not resolved here and is left in Hebrew. Rapoport's note 1 says that the family name is found in *Shalshelet ha-Kabbalah*."
+ },
+ "2": {
+  "he": "„בְּטִיַּת\"",
+  "note": "The word is printed with vowel points; the transliteration follows them. A small dot in the yod can be a mark of the print and not a dagesh."
+ },
+ "3": {
+  "he": "ר' משה הנפוסי",
+  "note": "The byname is transliterated as printed; its sense is not determined here. See Rapoport's note 39 when it is translated."
+ },
+ "4": {
+  "he": "כמבין כהדיוט",
+  "note": "The first letter of the second word can be read as כ or ב on the scan. Translated as 'the learned as the simple'."
+ },
+ "5": {
+  "he": "והשמטות מפני מוראה",
+  "note": "Literally 'omissions because of its fear'. The sense is probably omissions made out of fear of the censorship; Rapoport's note 67 should decide it."
+ },
+ "6": {
+  "he": "ידיעות אין די באר אותם",
+  "note": "Printed ידיעות ('pieces of knowledge'); the sense asks for יריעות, 'sheets (of writing)', and the translation follows that. The letters ד and ר are very alike in this type."
+ },
+ "7": {
+  "he": "אשר אמר עם הספר גם בפה מלא",
+  "note": "The phrase אמר עם הספר is from Esth 9:25 ('he commanded by letters'). Understood here as: he said it in writing (in the book) and also openly by word of mouth."
+ },
+ "8": {
+  "he": "כי תִוָדַע בקורת זאת בעלים אשכנזים",
+  "note": "עלים, 'leaves', is understood as periodicals or journals in the German language."
+ }
 }
