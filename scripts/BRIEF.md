@@ -95,6 +95,10 @@ paragraph goes, and further pages if needed.
   where he writes רבנו with a name other than Nathan. One name, one spelling everywhere. `ז"ל` after a name → "of
   blessed memory". Expand abbreviations in the English (וכו' → etc., עיי' → see, צ"ל → read, ר"ל → that is, ע"ש →
   see there, א"כ → if so, עכ"פ → in any case, ג"כ → also).
+- **Peoples and eras:** a medieval name gets its plain modern name. "The language of Ishmael" → "Arabic";
+  Ishmaelites → "Arabs" (people, speech) or "Muslims" (religion, rule); medieval Edom → "the Christians"; the era
+  of contracts (לשטרות) → "the Seleucid era"; לשון הקודש → "Hebrew". Biblical Ishmael and Edom, a person named
+  Ishmael, and a passage where Rapoport asks what such a name means, stay as they are. Cordoba (not Cordova).
 - **Years:** his dates by the creation era stay as printed with the common-era year in square brackets:
   `שנת ד"א תתס"ו` → `the year 4866 [1105/6]` (CE = year − 3760, written as a double year). A date of the "small count"
   (`שנת תקפ"ט`) → `5589 [1828/9]`.
