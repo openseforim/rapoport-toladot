@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: Brand
     given-names: Ezra
-abstract: "The biography of Nathan ben Jehiel of Rome, author of the Arukh: a founding study of Jewish historical scholarship, with an English translation paragraph by paragraph. Paragraph-aligned Hebrew and English; Hebrew from OCR checked against the scan."
+abstract: "The biography of Nathan ben Jehiel of Rome, author of the Arukh: a founding study of Jewish historical scholarship, with an English translation paragraph by paragraph. Paragraph-aligned Hebrew and English, with sentence pairs; the author's notes under the text; Hebrew from OCR checked against the scan."
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/rapoport-toladot/"
 repository-code: "https://github.com/openseforim/rapoport-toladot"
