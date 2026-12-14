@@ -297,20 +297,28 @@ def part_page(num):
         if sg and (sg["he"] != seg_hash(h) or sg["en"] != seg_hash(x)):
             print(f"part {num}: row u{i} changed since it was aligned; shown as one paragraph (run scripts/seg_align.py)")
             sg = None
+        # What stands before the Hebrew and after the English of a row goes INSIDE its first and last sentence:
+        # the Sentences view keeps only the sentence spans, and the phone layout hides the row number, so the
+        # target of a note call and the link back must not depend on either (owner, 14-Dec-2026).
+        pre = up = ""
+        if nm:
+            up = (f'<a class="fnback" href="#fnref-{nm.group(1)}" title="Back to the place of note {nm.group(1)} '
+                  f'in the text" aria-label="Back to the text">↩</a> ')
+            pre += f'<span class="fntarget" id="fn-{nm.group(1)}" style="scroll-margin-top:6rem"></span>' + up
+        if i == 1 and not h.startswith("{page:"):      # the page on which the part begins
+            pre += scan_box(page) + " "
         if sg:
             hp, ep = seg_split(h, sg["he_cuts"]), seg_split(x, sg["en_cuts"])
-            he_html = " ".join(f'<span class="s" data-s="{k}">{fmt_he(s, here)}</span>' for k, s in enumerate(hp, 1))
-            en_html = " ".join(f'<span class="s" data-s="{k}">{fmt_en(s, " ".join(ep[:k - 1]), here)}</span>'
-                               for k, s in enumerate(ep, 1))
+            he_html = " ".join(f'<span class="s" data-s="{k}">{pre if k == 1 else ""}{fmt_he(s, here)}</span>'
+                               for k, s in enumerate(hp, 1))
+            en_html = " ".join(f'<span class="s" data-s="{k}">{up if k == 1 else ""}{fmt_en(s, " ".join(ep[:k - 1]), here)}'
+                               f'{anchor if k == len(ep) else ""}</span>' for k, s in enumerate(ep, 1))
             cls += " segd"
         else:
-            he_html, en_html = fmt_he(h, here), fmt_en(x, "", here)
-        if i == 1 and not h.startswith("{page:"):      # the page on which the part begins
-            he_html = scan_box(page) + " " + he_html
-        ident = f' id="fn-{nm.group(1)}"' if nm else ""
+            he_html, en_html = pre + fmt_he(h, here), up + fmt_en(x, "", here) + anchor
         href = f"#fnref-{nm.group(1)}" if nm else f"#u{i}"
-        rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln"{ident} href="{href}">{ln}</a>'
-                    f'<p class="en">{en_html}{anchor}</p><p class="he" lang="he" dir="rtl">{he_html}</p></div>')
+        rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln" href="{href}">{ln}</a>'
+                    f'<p class="en">{en_html}</p><p class="he" lang="he" dir="rtl">{he_html}</p></div>')
     marks = set(re.findall(r"⚠(\d+)", " ".join(en)))
     if marks - set(warn):
         sys.exit(f"part {num}: notes missing for ⚠{sorted(marks - set(warn))}")
