@@ -11,12 +11,12 @@ English translation beside it, paragraph by paragraph.
 | Scan | archive.org [toladotkerakh1el12rapo](https://archive.org/details/toladotkerakh1el12rapo) (North Carolina copy, 484 images). |
 | Page map | pp. V–VIII and 9–127: `scripts/pages.py`. The scan has the two pages of each opening in the wrong order. |
 | Raw text | archive.org's Tesseract text, one file per image: `data/he_raw_ia/nNNN.txt`. Many letter errors; not a checked text. |
-| Checked Hebrew | pp. 9–83 (`data/he/pNNN.txt`), read line by line against the scan. Misprints are kept as printed. |
-| Translation | The biography (pp. 9–18) and Rapoport's 96 notes to it (pp. 18–79). |
-| Layout | Nine parts. Each part has its paragraphs of the biography and, under them, the notes that they call (the print has all the notes after the text). Paragraph 4 of the print is shown over Parts 3–5, cut at the ends of sentences (`SPLITS` in `scripts/config.py`). |
-| Sentence view | All nine parts (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
+| Checked Hebrew | pp. 9–127, the whole biography (`data/he/pNNN.txt`), read line by line against the scan. Misprints are kept as printed. |
+| Translation | Complete for this biography: the text (pp. 9–18), Rapoport's 96 notes (pp. 18–79), his two lists of words and names that Landau gave wrongly (pp. 79–106), his additions and corrections (pp. 106–115) and his remarks on some Geonim (pp. 115–127). |
+| Layout | Thirteen parts. Parts 10–13 are the sections after the notes, one row per heading or paragraph. In Parts 1–9 each part has its paragraphs of the biography and, under them, the notes that they call (the print has all the notes after the text). Paragraph 4 of the print is shown over Parts 3–5, cut at the ends of sentences (`SPLITS` in `scripts/config.py`). |
+| Sentence view | All thirteen parts (`data/seg/`, `scripts/seg_align.py`, `scripts/seg_agent.py`). |
 | Page images | `docs/scans/pNNN.jpg`: 900 px wide, greyscale, made by `scripts/make_scans.py` from the page images on disk. |
-| Next | The word lists after the notes, pp. 79–127 (first: the words of the *Arukh* that Landau did not copy or explain exactly). |
+| Not in the reader | Rapoport's preface to the six biographies ("To the reader", pp. V–VIII) and the other five biographies of the *Toladot*. |
 
 ## Open points
 

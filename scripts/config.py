@@ -9,7 +9,7 @@ EDITION = "Warsaw 1913"
 SCAN_NAME = "the archive.org scan"
 PAGES_DIR = "data/pages"   # page images on disk (not in the repository); docs/scans has the small copies
 NOTES_HEAD = "Rapoport's notes"
-REST = "The word lists that follow the notes (pp. 79–127)"
+REST = ""
 
 # Checked pages are data/he/pNNN.txt, NNN = the printed page. The scan has the two pages of each opening in the
 # wrong order; scripts/pages.py gives the image of a printed page.
@@ -66,13 +66,28 @@ PARTS = {
     9: ("The defects of Landau's edition",
         "Ten defects that a second edition must correct, and the title page that it should have; notes 76–96",
         10, 20),
+    # After the notes (from p. 79): the two lists, the additions, the Geonim. The numbers count the rows (headings
+    # and paragraphs) from the heading on p. 79 (build_site.py --plan-lists).
+    10: ("Words of the Arukh that Landau did not copy or explain exactly",
+         "Rapoport's first list, in the order of the alphabet: 68 words, each with Landau's rendering and the "
+         "correction (pp. 79–95)", 1, 69, "list"),
+    11: ("Names of persons and places that Landau did not copy or explain exactly",
+         "Rapoport's second list: sages, lands and cities of the Arukh, from Abaye to Carmania (pp. 95–106)",
+         70, 90, "list"),
+    12: ("Additions and corrections to the biography",
+         "Additions to single notes and to the list of words, first printed in Bikkure ha-Ittim 5591 [1830/1] "
+         "(pp. 106–115)", 91, 111, "list"),
+    13: ("On the Geonim: from the opening of Teshuvot Geonim Kadmonim",
+         "Rav Sar Shalom, Rav Naḥshon, Rav Sherira, R. Kalonymus and R. Meshullam; first printed in Cassel's "
+         "edition, Berlin 5608 [1848] (pp. 115–127)", 112, 129, "list"),
 }
 
 ABOUT = """Solomon Judah Leib Rapoport (Shir, 1790–1867), of Lemberg, later rabbi of Tarnopol and of Prague, printed six
 biographies of Geonim and early medieval rabbis in the Hebrew annual <i>Bikkure ha-Ittim</i> (Vienna, 1828–31). The
 biography of Rabbi Nathan ben Jehiel of Rome, the author of the Talmudic lexicon <i>Arukh</i>, is the longest: a short
 main text and many long notes. This reader gives the main text with its 96 notes: each note stands under the text that
-calls it. The word lists and the additions that close the biography (pp. 79–127) are in preparation."""
+calls it. After the notes come Rapoport's two lists of words and names that Landau's edition gave wrongly, his
+additions and corrections, and his remarks on some Geonim (pp. 79–127): Parts 10–13."""
 
 INDEX_BODY = """<h2>The Hebrew text</h2>
 <ul>
@@ -100,7 +115,7 @@ WORK = {"schema": 1, "slug": "rapoport-toladot", "order": 60, "kind": "translati
         "title": "Solomon Judah Rapoport, *Toladot*: Rabbi Nathan of Rome", "short_title": "*Toladot*: Nathan of Rome",
         "title_he": TITLE_HE,
         "author": "Solomon Judah Leib Rapoport (1790–1867)",
-        "status_label": "In progress · the biography with Rapoport's 96 notes (pp. 9–79)",
+        "status_label": "Complete · the biography of Rabbi Nathan with its notes, lists and additions (pp. 9–127), 13 parts",
         "start": "part-01.html", "start_label": "The life of Rabbi Nathan",
         "summary": "The biography of Nathan ben Jehiel of Rome, author of the Arukh: a founding study of Jewish historical scholarship, with an English translation paragraph by paragraph.",
         "base_edition": {"label": "Warsaw 1913; archive.org scan", "scan_url": "https://archive.org/details/toladotkerakh1el12rapo"},

@@ -52,14 +52,14 @@ def page_label(stem):
     return str(int(stem[1:]))
 
 
+def scan_box(stem):
+    return (f'<a class="scanlink" href="{C.scan_url(stem)}" data-scan-img="scans/{stem}.jpg" '
+            f'data-scan-label="p. {page_label(stem)}" title="Page {page_label(stem)} ({C.SCAN_NAME})">p. {page_label(stem)}</a>')
+
+
 def fmt_he(text, here=()):
     out = e(text, quote=False)
-
-    def box(m):
-        stem = m.group(1)
-        return (f'<a class="scanlink" href="{C.scan_url(stem)}" data-scan-img="scans/{stem}.jpg" '
-                f'data-scan-label="p. {page_label(stem)}" title="Page {page_label(stem)} ({C.SCAN_NAME})">p. {page_label(stem)}</a>')
-    out = TOK.sub(box, out)
+    out = TOK.sub(lambda m: scan_box(m.group(1)), out)
     return re.sub(r"⟦(\d+)⟧", lambda m: call_html(m.group(1), here, False), out)
 
 
@@ -247,7 +247,8 @@ def part_units(num, notes=None):
 
 
 def fmt_en(text, before="", here=()):
-    text = cite.link_outside_osv(italics(e(text, quote=False)), before)
+    # the mark of a printed footnote, "*)", is not the star of italics
+    text = cite.link_outside_osv(italics(e(text, quote=False).replace("*)", "\u2217)")), before).replace("\u2217)", "*)")
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
     text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1), here, True), text)
     return re.sub(r"\s*⚠(\d+)", r' <a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
@@ -303,6 +304,8 @@ def part_page(num):
             cls += " segd"
         else:
             he_html, en_html = fmt_he(h, here), fmt_en(x, "", here)
+        if i == 1 and not h.startswith("{page:"):      # the page on which the part begins
+            he_html = scan_box(page) + " " + he_html
         ident = f' id="fn-{nm.group(1)}"' if nm else ""
         href = f"#fnref-{nm.group(1)}" if nm else f"#u{i}"
         rows.append(f'<div class="{cls}" id="u{i}" data-label="{lab}"><a class="ln"{ident} href="{href}">{ln}</a>'
@@ -354,7 +357,7 @@ printed.</p>
 """
     (DOCS / f"part-{num:02d}.html").write_text(page, encoding="utf-8")
     print(f"wrote docs/part-{num:02d}.html: {len(units)} rows, calls {calls[0] if calls else '-'}–{calls[-1] if calls else '-'}, "
-          + (f"notes {shown[0]}–{shown[-1]} shown" if shown else "notes not shown"))
+          + (f"notes {shown[0]}–{shown[-1]} shown" if shown else "no notes"))
     return len(units)
 
 
