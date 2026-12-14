@@ -71,7 +71,8 @@ PARTS = {
 ABOUT = """Solomon Judah Leib Rapoport (Shir, 1790–1867), of Lemberg, later rabbi of Tarnopol and of Prague, printed six
 biographies of Geonim and early medieval rabbis in the Hebrew annual <i>Bikkure ha-Ittim</i> (Vienna, 1828–31). The
 biography of Rabbi Nathan ben Jehiel of Rome, the author of the Talmudic lexicon <i>Arukh</i>, is the longest: a short
-main text and many long notes. This reader gives the main text; the notes will follow."""
+main text and many long notes. This reader gives the main text with its 96 notes: each note stands under the text that
+calls it. The word lists and the additions that close the biography (pp. 79–127) are in preparation."""
 
 INDEX_BODY = """<h2>The Hebrew text</h2>
 <ul>

@@ -49,9 +49,22 @@ def main():
     mu = B.main_units()
     if len(mu) != len(main_en):
         sys.exit(f"text: {len(mu)} Hebrew units, {len(main_en)} English blocks")
+    # the word lists: the unit rows after the notes, in the order of the print
+    lu, le = B.lists_units(), en[len(he):]
+    if len(en) >= len(he) and len(lu) < len(le):
+        sys.exit(f"lists: {len(lu)} Hebrew rows, {len(le)} English rows")
+    for i, ((kind, h, page), (k, r)) in enumerate(zip(lu, le), 1):
+        if page != r["page"] and not h.startswith("{page:"):
+            sys.exit(f"lists, row {i}: Hebrew starts on {page}, English row of unit {k} on {r['page']}:{r['line']}")
+        by_he[h] = r
+    print(f"lists: {len(lu)} Hebrew rows on the checked pages, {len(le)} English rows")
     for num in sorted(B.PARTS):
         a = B.PARTS[num][2]
         units, shown = B.part_units(num)
+        if B.is_list(num):
+            if any(h not in by_he for _, h, _ in units):
+                sys.exit(f"part {num}: a row of the list has no English yet")
+            units = [("n", h, page) for _, h, page in units]   # the English comes from the unit files
         blocks, notes, w = [], {}, 0
         for j, (kind, h, _) in enumerate(units):
             if kind == "n":

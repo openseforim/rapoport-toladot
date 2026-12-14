@@ -33,9 +33,10 @@ import cite  # noqa: E402  (citations -> Sefaria links, as in the Frankel reader
 DOCS = ROOT / "docs"
 e = html.escape
 TOK = re.compile(r"\{page:(p\d{3})\}")
-PARTS = C.PARTS          # number -> (title, subtitle, first paragraph, last paragraph)
+PARTS = C.PARTS          # number -> (title, subtitle, first paragraph, last paragraph[, "list"])
 NOTE_START = re.compile(r"^(?:\{page:p\d{3}\} )?(\d{1,3})\) ")
 NOTES_FIRST, NOTES_LAST = 18, 127
+LISTS_FIRST = 79          # the page on which the notes end and the word lists begin
 
 sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
 import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
@@ -82,6 +83,12 @@ def parse_pages(stems, find_calls=True):
             cut = heads[kth - 1]
             body = body[:cut] if mode == "-" else [""] + body[cut:]
         first = True
+        foot = ""
+        if any(l.strip() == "---" for l in body):      # a footnote of the print at the foot of the page
+            k = next(i for i, l in enumerate(body) if l.strip() == "---")
+            foot = " ".join(x.strip() for x in body[k + 1:] if x.strip())
+            body = body[:k]
+        n_before = len(units)
         for l in body:
             s = l.strip()
 
@@ -104,6 +111,13 @@ def parse_pages(stems, find_calls=True):
                 units.append(("h", (tok.group(1) or "") + tok.group(2)))
             else:
                 para.append(s)
+        if foot:
+            # the footnote goes to the end of the unit of this page that has its mark (in this book: a heading)
+            mark = foot.split(")")[0] + ")"
+            hit = [i for i in range(n_before, len(units)) if mark in units[i][1]]
+            if not hit:
+                sys.exit(f"{stem}: footnote {mark} with no mark in a finished unit of the page")
+            units[hit[0]] = (units[hit[0]][0], units[hit[0]][1] + " ‖ " + foot)
     if para:
         units.append(("p", " ".join(para)))
     return units, calls
@@ -176,6 +190,24 @@ def notes_units():
     return _cache["notes"]
 
 
+def lists_units():
+    """The word lists after the notes (from the heading on p. 79): [(kind, text, start page)], a heading or an
+    entry paragraph each. The run of pages stops at the first page with no file."""
+    if "lists" not in _cache:
+        stems = []
+        for p in range(LISTS_FIRST, NOTES_LAST + 1):
+            if not (ROOT / "data" / "he" / f"p{p:03d}.txt").exists():
+                break
+            stems.append(f"p{p:03d}+1" if p == LISTS_FIRST else f"p{p:03d}")
+        units = with_pages(parse_pages(stems, find_calls=False)[0]) if stems else []
+        _cache["lists"] = [(k, h, page or f"p{LISTS_FIRST:03d}") for k, h, page in units]
+    return _cache["lists"]
+
+
+def is_list(num):
+    return len(PARTS[num]) > 4 and PARTS[num][4] == "list"
+
+
 def notes_all():
     notes_units()
     return _cache["notes_all"]
@@ -201,6 +233,8 @@ def part_units(num, notes=None):
     note; and the list of the notes shown. The notes are shown only if all the notes called in the part are
     complete."""
     a, b = PARTS[num][2], PARTS[num][3]
+    if is_list(num):
+        return lists_units()[a - 1:b], []
     text = main_units()[a - 1:b]
     calls = [int(x) for _, h, _ in text for x in re.findall(r"⟦(\d+)⟧", h)]
     done = complete_notes() if notes is None else notes
@@ -293,13 +327,14 @@ def part_page(num):
                        "the reader yet.")
     else:
         about_notes = ""
+    entry_note = " (in a list: one entry, which begins with its headword)" if is_list(num) else ""
     page = HEAD.format(title=f"{e(title)} — {C.SHORT}") + f"""<header class="chapter">
 <nav class="crumb" aria-label="Parts"><span><a href="index.html">All parts</a> · Part {num}</span></nav>
 <p class="title-he" lang="he" dir="rtl">{C.TITLE_HE}</p>
 <h1>{e(title)}</h1>
 <p class="sub">{e(subtitle)}</p>
 <details class="about"><summary>About this text</summary>
-<p class="meta">Text: pp. {pages} ({C.EDITION}). One row is one heading or one paragraph of the print.
+<p class="meta">Text: pp. {pages} ({C.EDITION}). One row is one heading or one paragraph of the print{entry_note}.
 {about_notes} Boxes marked "p. N" in the Hebrew show where a printed page begins; they link to {C.SCAN_NAME}, and
 the <b>Scan</b> button at the top shows the page beside the text. References in
 <span class="ref">[gray brackets]</span> are the translator's. <a class="warn" href="#notes">⚠</a> marks an
@@ -330,6 +365,11 @@ def show(num):
     print("notes shown:", shown)
 
 
+def plan_lists():
+    for i, (kind, h, page) in enumerate(lists_units(), 1):
+        print(f"{i:>3} [{kind}] {page} {len(h):>5}  {TOK.sub('', h)[:46]}")
+
+
 def plan():
     """The paragraphs of the text with their calls, and the size of each note (to choose the parts)."""
     sizes = {n: sum(len(h) for _, h in rows) for n, rows in complete_notes(notes_all()).items()}
@@ -350,6 +390,8 @@ def main():
         return show(int(sys.argv[sys.argv.index("--show") + 1]))
     if "--plan" in sys.argv:
         return plan()
+    if "--plan-lists" in sys.argv:
+        return plan_lists()
     DOCS.mkdir(exist_ok=True)
     for k in sorted(PARTS):
         part_page(k)
