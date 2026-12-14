@@ -100,8 +100,14 @@ paragraph goes, and further pages if needed.
   of contracts (לשטרות) → "the Seleucid era"; לשון הקודש → "Hebrew". Biblical Ishmael and Edom, a person named
   Ishmael, and a passage where Rapoport asks what such a name means, stay as they are. Cordoba (not Cordova).
 - **Years:** his dates by the creation era stay as printed with the common-era year in square brackets:
-  `שנת ד"א תתס"ו` → `the year 4866 [1105/6]` (CE = year − 3760, written as a double year). A date of the "small count"
-  (`שנת תקפ"ט`) → `5589 [1828/9]`.
+  `שנת ד"א תתס"ו` → `the year 4866 [1105/6]` (CE = year − 3761 / − 3760, written as a double year). A date of the
+  "small count" (`שנת תקפ"ט`) → `5589 [1828/9]`. Every date in a Jewish era gets the bracket, a repeated one too
+  (it may be left out only when the same year with its bracket stands earlier in the same sentence):
+  - Seleucid era (לשטרות, "the Greek kingdom"): AM = SE + 3449, so CE = SE − 312 / − 311:
+    `1139 of the Seleucid era [827/8]`. Where Rapoport gives the AM equivalent at once, the bracket goes on that.
+  - Before the common era: AM 3450 → `[312/311 BCE]` (AM y begins in the autumn of 3762 − y BCE).
+  - Centuries of a millennium: `the ninth century of the fifth millennium [4800–4899 AM, c. 1040–1140 CE]`.
+  - After the Destruction (לחרבן): AM = year + 3828.
 - Mark an uncertain rendering, an unreadable word, or a reference that looks wrong, with ⚠1, ⚠2 … (numbered from 1 in
   **each row**) and give a note for each: `{"he": "<the Hebrew words>", "note": "<why; your best reading>"}`. Keep
   notes short and factual; no notes on things you are sure of.
