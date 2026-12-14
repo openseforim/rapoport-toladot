@@ -99,6 +99,10 @@ paragraph goes, and further pages if needed.
   Ishmaelites → "Arabs" (people, speech) or "Muslims" (religion, rule); medieval Edom → "the Christians"; the era
   of contracts (לשטרות) → "the Seleucid era"; לשון הקודש → "Hebrew". Biblical Ishmael and Edom, a person named
   Ishmael, and a passage where Rapoport asks what such a name means, stay as they are. Cordoba (not Cordova).
+- **End of a quotation** (עכ"ל, ע"כ, עד כאן): when the quotation is in quotation marks, the marks are enough;
+  leave it out (`"…the shofar." And`, not `"…the shofar," thus far his words. And`). When an attribution is
+  needed: `"…" (the words of the *Arukh*)`. Only where there are no quotation marks: עכ"ל → "thus far his words",
+  ע"כ → "thus far [his words]" (issue 5).
 - **Chronographers:** כותבי הדורות, סופרי הדורות, כותבי הזמנים, מוני הדורות, חושבי העתים are an idiom for the
   authors of the chronicles (*Yuḥasin*, *Shalshelet ha-Kabbalah*, *Seder ha-Dorot* …) → "the chronographers"; חוקר
   הדורות → "the historian" (issue 3).
