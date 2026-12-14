@@ -18,6 +18,7 @@ English translation beside it, paragraph by paragraph.
 | Page images | `docs/scans/pNNN.jpg`: 900 px wide, greyscale, made by `scripts/make_scans.py` from the page images on disk. |
 | Background | `BACKGROUND.md` (built as `docs/background.html`); the source survey with its open questions is `RESEARCH.md`. |
 | Names | One spelling for each name: `scripts/names_apply.py` (the list of decisions), `scripts/names_report.py`. |
+| References | `scripts/refcheck.py` compares the linked Talmud and Bible references with the Sefaria texts on disk (run of 14-Dec-2026: 42 of 125 Talmud references confirmed by a run of three words, 3 marked as wrong by a leaf or a side, the rest quote no words). A named entry of the *Arukh* links to that entry on Sefaria (`scripts/arukh.py`, `data/arukh_index.json`): 349 linked, 92 not found in the Lublin 1883 text. |
 | Not in the reader | Rapoport's preface to the six biographies ("To the reader", pp. V–VIII) and the other five biographies of the *Toladot*. |
 
 ## Open points

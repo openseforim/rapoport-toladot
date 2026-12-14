@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import config as C  # noqa: E402
 import cite  # noqa: E402  (citations -> Sefaria links, as in the Frankel reader)
+import arukh  # noqa: E402  ("the entry X" -> the entry of the Arukh on Sefaria)
 DOCS = ROOT / "docs"
 e = html.escape
 TOK = re.compile(r"\{page:(p\d{3})\}")
@@ -250,6 +251,7 @@ def fmt_en(text, before="", here=()):
     # the mark of a printed footnote, "*)", is not the star of italics
     text = re.sub(r"(?<![^\s(])\*\)", "\u2217)", e(text, quote=False))      # only a star that stands alone
     text = cite.link_outside_osv(italics(text), before).replace("\u2217)", "*)")
+    text = arukh.link(text)
     text = re.sub(r"\[([^\]]+)\]", r'<span class="ref">[\1]</span>', text)
     text = re.sub(r"\{(\d{1,3})\}", lambda m: call_html(m.group(1), here, True), text)
     return re.sub(r"\s*⚠(\d+)", r' <a class="warn" href="#n\1" id="r\1" title="uncertain rendering">⚠\1</a>', text)
@@ -411,6 +413,8 @@ def main():
     oslib.background_page(ROOT, DOCS, C)
     oslib.work_json(DOCS, C.WORK)
     oslib.postbuild(C.WORK["slug"], DOCS)
+    print(f"Arukh entries: {arukh.stats['linked']} linked, {arukh.stats['not found']} not in the index "
+          f"({len(arukh.missing)} different words)")
 
 
 if __name__ == "__main__":
