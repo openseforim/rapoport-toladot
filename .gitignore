@@ -9,3 +9,7 @@ data/seg/*.refjobs.txt
 logs/
 __pycache__/
 blog/
+
+# built by GitHub Actions (.github/workflows/build.yml), not committed
+docs/*.html
+docs/work.json

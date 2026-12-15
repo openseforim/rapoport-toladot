@@ -1,5 +1,7 @@
 # Solomon Judah Rapoport, *Toladot*: the biography of Nathan of Rome
 
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
+
 An [Open Seforim](https://openseforim.org/rapoport-toladot/) reader: the Hebrew text of Rapoport's biography of
 Rabbi Nathan ben Jehiel of Rome, the author of the *Arukh*, from the Warsaw 1913 edition of the *Toladot*, with an
 English translation beside it, paragraph by paragraph.
