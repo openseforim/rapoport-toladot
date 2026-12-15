@@ -1,10 +1,16 @@
 # Solomon Judah Rapoport, *Toladot*: the biography of Nathan of Rome
 
-The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
-
 An [Open Seforim](https://openseforim.org/rapoport-toladot/) reader: the Hebrew text of Rapoport's biography of
 Rabbi Nathan ben Jehiel of Rome, the author of the *Arukh*, from the Warsaw 1913 edition of the *Toladot*, with an
 English translation beside it, paragraph by paragraph.
+
+<!-- top block: made by openseforim-kit/scripts/readme_top_block.py; edit work.json, not these lines -->
+**[Read it at openseforim.org/rapoport-toladot](https://openseforim.org/rapoport-toladot/)**
+
+- **Status:** Complete · the biography of Rabbi Nathan with its notes, lists and additions (pp. 9–127), 13 parts
+- **Cite:** Solomon Judah Rapoport, *Toladot*: Rabbi Nathan of Rome, Hebrew text with English translation, ed. Ezra Brand. Open Seforim, <https://openseforim.org/rapoport-toladot/>.
+- **Found a mistake?** [Open an issue](https://github.com/openseforim/rapoport-toladot/issues) on this repository.
+<!-- end of top block -->
 
 ## State (14-Dec-2026)
 
@@ -48,3 +54,7 @@ Claude (Anthropic), directed and reviewed by Ezra Brand. It is close and literal
 ## Licence
 
 Text and translation: CC BY-SA 4.0. The source text is in the public domain.
+
+## For developers
+
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` and `docs/work.json` are not committed. To preview locally: `py -3.13 scripts/build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
