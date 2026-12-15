@@ -29,7 +29,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import config as C  # noqa: E402
-import cite  # noqa: E402  (citations -> Sefaria links, as in the Frankel reader)
+from oskit import cite  # noqa: E402  (citations -> Sefaria links: openseforim/kit, module oskit.cite)
 import arukh  # noqa: E402  ("the entry X" -> the entry of the Arukh on Sefaria)
 DOCS = ROOT / "docs"
 e = html.escape
@@ -39,8 +39,7 @@ NOTE_START = re.compile(r"^(?:\{page:p\d{3}\} )?(\d{1,3})\) ")
 NOTES_FIRST, NOTES_LAST = 18, 127
 LISTS_FIRST = 79          # the page on which the notes end and the word lists begin
 
-sys.path.insert(0, str(ROOT.parent / "openseforim-site" / "tools"))
-import oslib  # noqa: E402  (the shared build library: openseforim-site/tools/oslib.py)
+from oskit import oslib  # noqa: E402  # the shared build kit (openseforim/kit, module oskit.oslib)
 HEAD = oslib.HEAD
 read_blocks, split_spec, italics = oslib.read_blocks, oslib.split_spec, oslib.italics
 seg_hash, seg_split = oslib.seg_hash, oslib.seg_split
