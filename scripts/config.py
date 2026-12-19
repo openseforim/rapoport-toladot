@@ -121,5 +121,5 @@ WORK = {"schema": 1, "slug": "rapoport-toladot", "order": 60, "kind": "translati
         "base_edition": {"label": "Warsaw 1913; archive.org scan", "scan_url": "https://archive.org/details/toladotkerakh1el12rapo"},
         "method": "Paragraph-aligned Hebrew and English, with sentence pairs; the author's notes under the text; Hebrew from OCR checked against the scan.",
         "cite": "Solomon Judah Rapoport, *Toladot*: Rabbi Nathan of Rome, Hebrew text with English translation, ed. Ezra Brand. Open Seforim",
-        "url": "https://openseforim.org/rapoport-toladot/", "repo": "https://github.com/openseforim/rapoport-toladot",
+        "url": "https://openseforim.org/rapoport-toladot/", "repo": "https://github.com/openseforim/rapoport-toladot", "doi": "10.5281/zenodo.25419310",
         "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
