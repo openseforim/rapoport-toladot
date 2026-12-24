@@ -50,7 +50,9 @@ Rapoport's text takes the reader through what he could establish. Nathan's fathe
 Abraham were rabbis in Rome (Part 1). He knew Arabic well and Greek less well (Part 2). He cites lost midrashim
 (Part 3) and a long list of Geonim and later authorities (Parts 4 and 5). His teachers were Rabbenu Gershom of Mainz,
 R. Moses ha-Darshan of Narbonne and R. Maẓliaḥ (Part 6). He finished the book, by Rapoport's reckoning, on 15 Kislev
-4861, at the end of the year 1100 (Part 8).
+4861, at the end of the year 1100 (Part 8). Nathan's own poem at the end of the *Arukh* gives the same year, but it means
+Adar, that is February 1101 ([the closing poems](https://openseforim.org/arukh/part-298.html)); the older chronicle that
+Rapoport followed took "the third" day for the third month.
 
 ## 4. The second half: the editions and Moses Landau
 
